@@ -34,6 +34,7 @@
       <a href="#about">About Me</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
+      <a href="#skills">Skills</a>
    </nav>
 
    <main>
@@ -57,6 +58,58 @@
 
       </section>
 
+      <!-- Skills Section -->
+      <section id="skills">
+         <h2>Skills & Technologies</h2>
+
+         <p class="skills-intro">
+            Technologies and tools I have explored throughout my software engineering journey.
+         </p>
+
+         <div class="skills-container">
+            <article class="skill-card">
+               <h3>Programming Languages</h3>
+
+               <ul class="skill-tags" aria-label="Programming languages">
+                  <li>Java</li>
+                  <li>Python</li>
+                  <li>JavaScript</li>
+               </ul>
+            </article>
+
+            <article class="skill-card">
+               <h3>Web Development</h3>
+
+               <ul class="skill-tags" aria-label="Web development technologies">
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                  <li>React</li>
+                  <li>Node.js</li>
+                  <li>Express</li>
+               </ul>
+            </article>
+
+            <article class="skill-card">
+               <h3>Databases</h3>
+
+               <ul class="skill-tags" aria-label="Database technologies">
+                  <li>SQL</li>
+                  <li>MongoDB</li>
+               </ul>
+            </article>
+
+            <article class="skill-card">
+               <h3>Development Tools</h3>
+
+               <ul class="skill-tags" aria-label="Development tools">
+                  <li>Git</li>
+                  <li>GitHub</li>
+                  <li>VS Code</li>
+               </ul>
+            </article>
+         </div>
+      </section>
+
       <!-- Projects Section -->
       <section id="projects">
 
@@ -75,15 +128,24 @@
          </p>
 
          <div class="project-controls">
-            <div><label for="project-filter">Filter by type</label><select id="project-filter"><option value="all">All projects</option><option value="web">Web / Application</option><option value="design">Design / Concept</option></select></div>
-            <div><label for="project-sort">Sort projects</label><select id="project-sort"><option value="original">Original order</option><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></div>
+            <div><label for="project-filter">Filter by type</label><select id="project-filter">
+                  <option value="all">All projects</option>
+                  <option value="web">Web / Application</option>
+                  <option value="design">Design / Concept</option>
+               </select></div>
+            <div><label for="project-sort">Sort projects</label><select id="project-sort">
+                  <option value="original">Original order</option>
+                  <option value="az">Name: A to Z</option>
+                  <option value="za">Name: Z to A</option>
+               </select></div>
          </div>
          <div class="projects-container">
 
             <!-- Project 1 -->
             <article class="project-card" data-category="web">
 
-               <img loading="lazy" decoding="async" src="assets/images/route-repair.jpg" alt="RouterRepair network learning project interface">
+               <img loading="lazy" decoding="async" src="assets/images/route-repair.jpg"
+                  alt="RouterRepair network learning project interface">
 
                <h3>RouterRepair: Network Detective</h3>
 
