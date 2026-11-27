@@ -221,7 +221,6 @@ contactForm.addEventListener("submit", async function (event) {
    }
 });
 
-
 /* =========================
    Project Reveal Animation
 ========================= */
@@ -333,3 +332,50 @@ if (projectDialog && dialogClose) {
       }
    });
 }
+/* =========================
+   Navigation Enhancements
+========================= */
+const scrollProgress = document.getElementById("scroll-progress");
+const backToTop = document.getElementById("back-to-top");
+
+function updateScrollUI() {
+   const scrollTop = window.scrollY;
+   const scrollableHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+   const progress = scrollableHeight > 0
+      ? Math.min(1, Math.max(0, scrollTop / scrollableHeight))
+      : 0;
+
+   scrollProgress.style.transform = `scaleX(${progress})`;
+   backToTop.hidden = scrollTop <= 300;
+}
+
+let scrollUpdatePending = false;
+
+function scheduleScrollUpdate() {
+   if (scrollUpdatePending) return;
+
+   scrollUpdatePending = true;
+
+   requestAnimationFrame(function () {
+      updateScrollUI();
+      scrollUpdatePending = false;
+   });
+}
+
+window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+window.addEventListener("resize", scheduleScrollUpdate);
+
+backToTop.addEventListener("click", function () {
+   const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+   ).matches;
+
+   window.scrollTo({
+      top: 0,
+      behavior: reducedMotion ? "auto" : "smooth"
+   });
+});
+
+updateScrollUI();
