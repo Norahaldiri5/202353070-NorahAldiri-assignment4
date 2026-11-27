@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>Norah Al Diri | Portfolio</title>
+   <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+   <header>
+
+      <!-- Theme Toggle -->
+      <button id="theme-toggle" type="button" aria-label="Switch to light mode">
+
+         <img id="theme-icon" src="assets/images/sun.png" alt="">
+
+      </button>
+
+      <h1>Norah Al Diri</h1>
+
+      <div class="header-info">
+         <span>Software Engineering Student</span>
+         <span class="divider">•</span>
+         <span>Cloud Computing Concentration</span>
+      </div>
+   </header>
+
+   <!-- Navigation -->
+   <nav>
+      <a href="#about">About Me</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+   </nav>
+
+   <main>
+      <!-- About Me Section -->
+      <section id="about">
+
+         <h2>About Me</h2>
+
+         <p class="tagline">
+            Building, learning, and always striving to grow.
+         </p>
+
+         <p>
+            I'm Norah Al Diri, a Software Engineering student at KFUPM
+            with a concentration in Cloud Computing. I'm a dedicated and
+            hard-working student who enjoys learning new technologies and
+            continuously developing my technical skills. I'm always looking
+            for opportunities to grow, take on new challenges, and turn what
+            I learn into meaningful work.
+         </p>
+
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects">
+
+         <h2>Projects</h2>
+
+         <!-- Project Search -->
+         <div class="project-search">
+            <label for="project-search-input">Search Projects</label>
+
+            <input type="search" id="project-search-input" placeholder="Search by project name or keyword..."
+               autocomplete="off">
+         </div>
+
+         <p id="no-projects-message" class="no-projects-message" hidden>
+            No projects found. Try another keyword.
+         </p>
+
+         <div class="project-controls">
+            <div><label for="project-filter">Filter by type</label><select id="project-filter"><option value="all">All projects</option><option value="web">Web / Application</option><option value="design">Design / Concept</option></select></div>
+            <div><label for="project-sort">Sort projects</label><select id="project-sort"><option value="original">Original order</option><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></div>
+         </div>
+         <div class="projects-container">
+
+            <!-- Project 1 -->
+            <article class="project-card" data-category="web">
+
+               <img loading="lazy" decoding="async" src="assets/images/route-repair.jpg" alt="RouterRepair network learning project interface">
+
+               <h3>RouterRepair: Network Detective</h3>
+
+               <p class="course-name">
+                  ICS 343 — Fundamentals of Computer Networks
+               </p>
+
+               <p>
+                  An interactive network-learning experience designed for
+                  introductory networking students. Players solve realistic
+                  network problems step by step, helping them understand
+                  networking concepts through practical and engaging challenges.
+               </p>
+
+               <p>
+                  <strong>Target audience:</strong>
+                  Beginner network engineering students.
+               </p>
+
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card" data-category="design">
+
+               <img loading="lazy" decoding="async" class="copilot-image" src="assets/images/academic-copilot.jpg"
+                  alt="Academic Copilot AI-driven student dashboard">
+
+               <h3>Academic Copilot</h3>
+
+               <p class="course-name">
+                  SWE 216 — Software Requirements Engineering
+               </p>
+
+               <p>
+                  An AI-driven academic platform designed to support students
+                  throughout their learning journey. It provides intelligent
+                  learning tools, academic analytics, automated content
+                  generation, and integration with KFUPM systems to create
+                  a more personalized and efficient learning experience.
+               </p>
+
+               <p>
+                  <strong>Key features:</strong>
+                  Intelligent learning tools, academic analytics, automated
+                  content generation, and KFUPM system integration.
+               </p>
+
+            </article>
+
+         </div>
+
+      </section>
+
+      <!-- Public GitHub API data -->
+      <section id="github-projects" aria-labelledby="github-heading">
+         <h2 id="github-heading">GitHub Repositories</h2>
+         <p>My public repositories, loaded from GitHub.</p>
+         <p id="github-status" role="status" aria-live="polite">Loading repositories...</p>
+         <div id="github-repos" class="github-repos"></div>
+         <button id="github-retry" type="button" hidden>Try again</button>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact">
+
+         <h2>Contact Me</h2>
+
+         <div class="contact-links">
+
+            <a class="contact-button" href="mailto:s202353070@kfupm.edu.sa">
+               Email Me
+            </a>
+
+            <a class="contact-button" href="https://github.com/Norahaldiri5" target="_blank" rel="noopener noreferrer">
+               GitHub
+            </a>
+
+         </div>
+
+         <!-- Contact Form -->
+
+         <form id="contact-form" novalidate>
+
+            <p>
+               <label for="name">Name</label>
+
+               <input type="text" id="name" name="name" placeholder="Your name">
+
+               <span class="form-error" id="name-error" aria-live="polite"></span>
+            </p>
+
+            <p>
+               <label for="email">Email</label>
+
+               <input type="email" id="email" name="email" placeholder="Your email">
+
+               <span class="form-error" id="email-error" aria-live="polite"></span>
+            </p>
+
+            <p>
+               <label for="message">Message</label>
+
+               <textarea id="message" name="message" rows="6" placeholder="Write your message here"></textarea>
+
+               <span class="form-error" id="message-error" aria-live="polite"></span>
+            </p>
+
+            <button type="submit">
+               Send Message
+            </button>
+
+            <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+         </form>
+
+
+      </section>
+
+   </main>
+
+   <footer>
+      <p>&copy; 2026 Norah Al Diri. All rights reserved.</p>
+   </footer>
+
+   <!-- JavaScript -->
+   <script src="js/script.js"></script>
+
+</body>
+
+</html>

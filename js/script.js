@@ -1,0 +1,220 @@
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+
+/* =========================
+   Save Theme Preference
+========================= */
+
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+if (savedTheme === "light") {
+   document.body.classList.add("light-mode");
+   themeIcon.src = "assets/images/moon.png";
+   themeToggle.setAttribute("aria-label", "Switch to dark mode");
+}
+
+themeToggle.addEventListener("click", function () {
+
+   document.body.classList.toggle("light-mode");
+
+   localStorage.setItem(
+      "portfolio-theme",
+      document.body.classList.contains("light-mode") ? "light" : "dark"
+   );
+
+
+   if (document.body.classList.contains("light-mode")) {
+
+      themeIcon.src = "assets/images/moon.png";
+
+      themeToggle.setAttribute(
+         "aria-label",
+         "Switch to dark mode"
+      );
+
+   }
+   else {
+
+      themeIcon.src = "assets/images/sun.png";
+
+      themeToggle.setAttribute(
+         "aria-label",
+         "Switch to light mode"
+      );
+
+   }
+
+});
+
+/* =========================
+   Live Project Search
+========================= */
+
+const projectSearch = document.getElementById("project-search-input");
+const projectCards = document.querySelectorAll(".project-card");
+const noProjectsMessage = document.getElementById("no-projects-message");
+
+/* Search, category filter, and sort are combined in one update. */
+const projectFilter = document.getElementById("project-filter");
+const projectSort = document.getElementById("project-sort");
+const projectsContainer = document.querySelector(".projects-container");
+const originalProjectOrder = Array.from(projectCards);
+
+function updateProjects() {
+   const term = projectSearch.value.trim().toLowerCase();
+   const category = projectFilter.value;
+   const sort = projectSort.value;
+   const ordered = [...originalProjectOrder];
+   if (sort === "az" || sort === "za") {
+      ordered.sort((a, b) => {
+         const left = a.querySelector("h3").textContent.trim();
+         const right = b.querySelector("h3").textContent.trim();
+         return sort === "az" ? left.localeCompare(right) : right.localeCompare(left);
+      });
+   }
+   let count = 0;
+   ordered.forEach(card => {
+      const matches = card.textContent.toLowerCase().includes(term) &&
+         (category === "all" || card.dataset.category === category);
+      card.hidden = !matches;
+      if (matches) count++;
+      projectsContainer.appendChild(card);
+   });
+   noProjectsMessage.hidden = count !== 0;
+}
+projectSearch.addEventListener("input", updateProjects);
+projectFilter.addEventListener("change", updateProjects);
+projectSort.addEventListener("change", updateProjects);
+
+/* =========================
+   External GitHub API (public repositories)
+========================= */
+const githubRepos = document.getElementById("github-repos");
+const githubStatus = document.getElementById("github-status");
+const githubRetry = document.getElementById("github-retry");
+
+async function loadGithubRepos() {
+   githubStatus.textContent = "Loading repositories...";
+   githubRetry.hidden = true;
+   githubRepos.replaceChildren();
+   try {
+      const response = await fetch("https://api.github.com/users/Norahaldiri5/repos?per_page=100&sort=updated", {
+         headers: { Accept: "application/vnd.github+json" }
+      });
+      if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error("Unexpected API response");
+      const repos = data.filter(repo => !repo.fork).slice(0, 6);
+      if (!repos.length) {
+         githubStatus.textContent = "No public repositories to display yet.";
+         return;
+      }
+      const fragment = document.createDocumentFragment();
+      repos.forEach(repo => {
+         const article = document.createElement("article");
+         article.className = "github-repo";
+         const link = document.createElement("a");
+         link.href = repo.html_url;
+         link.target = "_blank";
+         link.rel = "noopener noreferrer";
+         link.textContent = repo.name;
+         const description = document.createElement("p");
+         description.textContent = repo.description || "Public GitHub repository";
+         const meta = document.createElement("small");
+         meta.textContent = repo.language ? `Language: ${repo.language}` : "Language not specified";
+         article.append(link, description, meta);
+         fragment.appendChild(article);
+      });
+      githubRepos.appendChild(fragment);
+      githubStatus.textContent = `Showing ${repos.length} public repositories.`;
+   } catch (error) {
+      console.error("GitHub API error:", error);
+      githubStatus.textContent = "Could not load GitHub repositories. Please try again later.";
+      githubRetry.hidden = false;
+   }
+}
+githubRetry.addEventListener("click", loadGithubRepos);
+loadGithubRepos();
+
+/* =========================
+   Contact Form Validation
+========================= */
+
+const contactForm = document.getElementById("contact-form");
+
+contactForm.addEventListener("submit", function (event) {
+   event.preventDefault();
+
+   const name = document.getElementById("name").value.trim();
+   const email = document.getElementById("email").value.trim();
+   const message = document.getElementById("message").value.trim();
+
+   const nameError = document.getElementById("name-error");
+   const emailError = document.getElementById("email-error");
+   const messageError = document.getElementById("message-error");
+   const formFeedback = document.getElementById("form-feedback");
+
+   // Clear previous messages
+   nameError.textContent = "";
+   emailError.textContent = "";
+   messageError.textContent = "";
+   formFeedback.textContent = "";
+
+   let isValid = true;
+
+   // Name validation
+   if (name === "") {
+      nameError.textContent = "Please enter your name.";
+      isValid = false;
+   }
+
+   // Email validation
+   if (email === "") {
+      emailError.textContent = "Please enter your email.";
+      isValid = false;
+   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      emailError.textContent = "Please enter a valid email address.";
+      isValid = false;
+   }
+
+   // Message validation
+   if (message === "") {
+      messageError.textContent = "Please enter your message.";
+      isValid = false;
+   }
+
+   // Show success feedback only if all fields are valid
+   if (isValid) {
+      formFeedback.textContent =
+         "Your message has been validated successfully. This form is a demo and does not send emails.";
+
+      contactForm.reset();
+   }
+});
+
+
+/* =========================
+   Project Reveal Animation
+========================= */
+
+if ("IntersectionObserver" in window &&
+   !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+   const revealObserver = new IntersectionObserver(
+      function (entries, observer) {
+         entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+               entry.target.classList.remove("reveal-pending");
+               entry.target.classList.add("reveal-visible");
+               observer.unobserve(entry.target);
+            }
+         });
+      },
+      { threshold: 0.15 }
+   );
+
+   projectCards.forEach(function (card) {
+      card.classList.add("reveal-pending");
+      revealObserver.observe(card);
+   });
+}
