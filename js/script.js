@@ -137,13 +137,15 @@ githubRetry.addEventListener("click", loadGithubRepos);
 loadGithubRepos();
 
 /* =========================
-   Contact Form Validation
+   Contact Form Validation and Submission
 ========================= */
-
 const contactForm = document.getElementById("contact-form");
+const submitButton = contactForm.querySelector('button[type="submit"]');
 
-contactForm.addEventListener("submit", function (event) {
+contactForm.addEventListener("submit", async function (event) {
    event.preventDefault();
+
+   if (submitButton.disabled) return;
 
    const name = document.getElementById("name").value.trim();
    const email = document.getElementById("email").value.trim();
@@ -159,6 +161,7 @@ contactForm.addEventListener("submit", function (event) {
    emailError.textContent = "";
    messageError.textContent = "";
    formFeedback.textContent = "";
+   formFeedback.classList.remove("success", "error");
 
    let isValid = true;
 
@@ -183,12 +186,38 @@ contactForm.addEventListener("submit", function (event) {
       isValid = false;
    }
 
-   // Show success feedback only if all fields are valid
-   if (isValid) {
-      formFeedback.textContent =
-         "Your message has been validated successfully. This form is a demo and does not send emails.";
+   if (!isValid) return;
 
+   // Prevent duplicate submissions
+   submitButton.disabled = true;
+   submitButton.textContent = "Sending...";
+   formFeedback.textContent = "Sending your message...";
+
+   // Send message using Formspree
+   try {
+      const response = await fetch(contactForm.action, {
+         method: "POST",
+         headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+         },
+         body: JSON.stringify({ name, email, message })
+      });
+
+      if (!response.ok) {
+         throw new Error("Message submission failed");
+      }
+
+      formFeedback.textContent = "Your message has been sent successfully!";
+      formFeedback.classList.add("success");
       contactForm.reset();
+   } catch (error) {
+      console.error("Contact form error:", error);
+      formFeedback.textContent = "Unable to send your message. Please try again.";
+      formFeedback.classList.add("error");
+   } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Send Message";
    }
 });
 
