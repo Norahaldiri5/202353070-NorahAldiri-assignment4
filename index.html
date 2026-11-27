@@ -32,9 +32,9 @@
    <!-- Navigation -->
    <nav>
       <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
-      <a href="#skills">Skills</a>
    </nav>
 
    <main>
@@ -164,6 +164,9 @@
                   <strong>Target audience:</strong>
                   Beginner network engineering students.
                </p>
+               <button type="button" class="project-details-button" data-project="routerrepair">
+                  View Details
+               </button>
 
             </article>
 
@@ -192,12 +195,32 @@
                   Intelligent learning tools, academic analytics, automated
                   content generation, and KFUPM system integration.
                </p>
+               <button type="button" class="project-details-button" data-project="copilot">
+                  View Details
+               </button>
 
             </article>
 
          </div>
 
       </section>
+
+      <!-- Project Details Dialog -->
+      <dialog id="project-dialog" aria-labelledby="dialog-title">
+         <div class="dialog-header">
+            <h2 id="dialog-title"></h2>
+            <button type="button" id="dialog-close" aria-label="Close project details">
+               &times;
+            </button>
+         </div>
+         <p id="dialog-course" class="course-name"></p>
+         <h3>Project Overview</h3>
+         <p id="dialog-overview"></p>
+         <h3>Project Objective</h3>
+         <p id="dialog-objective"></p>
+         <h3>Key Features</h3>
+         <ul id="dialog-features"></ul>
+      </dialog>
 
       <!-- Public GitHub API data -->
       <section id="github-projects" aria-labelledby="github-heading">

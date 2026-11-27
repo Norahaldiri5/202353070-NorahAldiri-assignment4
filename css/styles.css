@@ -946,3 +946,135 @@ footer p {
       transform: none;
    }
 }
+/* =========================
+   Interactive Project Details
+========================= */
+.project-details-button {
+   margin-top: 18px;
+   padding: 10px 20px;
+   background-color: transparent;
+   color: var(--accent);
+   border: 1px solid var(--accent);
+   border-radius: 8px;
+   font: inherit;
+   font-weight: 600;
+   cursor: pointer;
+   transition: background-color 0.2s ease, color 0.2s ease;
+}
+.project-details-button:hover {
+   background-color: var(--accent);
+   color: var(--card-start);
+}
+#project-dialog {
+   width: min(600px, 90vw);
+   max-height: 85vh;
+   box-sizing: border-box;
+   margin: auto;
+   padding: 30px;
+   overflow-y: auto;
+   background: linear-gradient(145deg, var(--card-start), var(--card-end));
+   color: var(--text);
+   border: 1px solid var(--border);
+   border-radius: 16px;
+   box-shadow: 0 10px 40px var(--shadow);
+}
+#project-dialog::backdrop {
+   background-color: rgba(0, 0, 0, 0.65);
+}
+.dialog-header {
+   display: flex;
+   align-items: flex-start;
+   justify-content: space-between;
+   gap: 15px;
+   margin-bottom: 15px;
+}
+#project-dialog h2 {
+   margin: 0;
+   color: var(--heading);
+   font-size: 1.5rem;
+   text-align: left;
+}
+#project-dialog h2::after {
+   display: none;
+}
+#project-dialog h3 {
+   margin: 22px 0 10px;
+   color: var(--accent);
+}
+#project-dialog p,
+#project-dialog li {
+   line-height: 1.7;
+}
+#dialog-features {
+   padding-left: 20px;
+}
+#dialog-close {
+   flex-shrink: 0;
+   padding: 4px 10px;
+   background: transparent;
+   color: var(--heading);
+   border: 1px solid var(--border);
+   border-radius: 8px;
+   font-size: 1.5rem;
+   cursor: pointer;
+}
+#dialog-close:hover {
+   border-color: var(--accent);
+   color: var(--accent);
+}
+.project-details-button:focus-visible,
+#dialog-close:focus-visible {
+   outline: 2px solid var(--accent);
+   outline-offset: 4px;
+}
+body:has(#project-dialog[open]) {
+   overflow: hidden;
+}
+@media (max-width: 600px) {
+   #project-dialog {
+      padding: 20px;
+   }
+   #project-dialog h2 {
+      font-size: 1.25rem;
+   }
+}
+@media (prefers-reduced-motion: reduce) {
+   .project-details-button {
+      transition: none;
+   }
+}
+/* =========================
+   Project Details Button Layout
+========================= */
+
+.project-details-button {
+   display: block;
+   align-self: center;
+   width: fit-content;
+   margin: auto auto 25px;
+   padding: 10px 25px;
+   background-color: transparent;
+   color: var(--accent);
+   border: 1px solid var(--accent);
+   border-radius: 8px;
+   font: inherit;
+   font-weight: 600;
+   cursor: pointer;
+   transition: background-color 0.2s ease, color 0.2s ease;
+}
+.projects-container {
+   align-items: stretch;
+}
+.project-card {
+   display: flex;
+   flex-direction: column;
+}
+.project-card .project-details-button {
+   align-self: center;
+   width: fit-content;
+   margin: auto auto 25px;
+   flex-shrink: 0;
+}
+.project-card > p:last-of-type {
+   margin-bottom: 25px;
+}

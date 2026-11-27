@@ -218,3 +218,89 @@ if ("IntersectionObserver" in window &&
       revealObserver.observe(card);
    });
 }
+
+/* =========================
+   Interactive Project Details
+========================= */
+
+const projectDetails = {
+   routerrepair: {
+      title: "RouterRepair: Network Detective",
+      course: "ICS 343 — Fundamentals of Computer Networks",
+      overview:
+         "An interactive network-learning experience designed for introductory networking students.",
+      objective:
+         "Help students understand networking concepts through practical and engaging troubleshooting challenges.",
+      features: [
+         "Interactive network troubleshooting",
+         "Realistic networking scenarios",
+         "Step-by-step problem-solving",
+         "Beginner-friendly learning experience"
+      ]
+   },
+
+   copilot: {
+      title: "Academic Copilot",
+      course: "SWE 216 — Software Requirements Engineering",
+      overview:
+         "An AI-driven academic platform designed to support students throughout their learning journey.",
+      objective:
+         "Create a more personalized and efficient academic experience through intelligent learning tools.",
+      features: [
+         "Intelligent learning tools",
+         "Academic analytics",
+         "Automated content generation",
+         "KFUPM system integration"
+      ]
+   }
+};
+
+const projectDialog = document.getElementById("project-dialog");
+const dialogClose = document.getElementById("dialog-close");
+const detailsButtons = document.querySelectorAll(".project-details-button");
+
+if (projectDialog && dialogClose) {
+   detailsButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+         const project = projectDetails[button.dataset.project];
+
+         if (!project) {
+            return;
+         }
+
+         document.getElementById("dialog-title").textContent = project.title;
+         document.getElementById("dialog-course").textContent = project.course;
+         document.getElementById("dialog-overview").textContent = project.overview;
+         document.getElementById("dialog-objective").textContent = project.objective;
+
+         const featuresList = document.getElementById("dialog-features");
+         featuresList.replaceChildren();
+
+         project.features.forEach(function (feature) {
+            const item = document.createElement("li");
+            item.textContent = feature;
+            featuresList.appendChild(item);
+         });
+
+         projectDialog.showModal();
+      });
+   });
+
+   dialogClose.addEventListener("click", function () {
+      projectDialog.close();
+   });
+
+   projectDialog.addEventListener("click", function (event) {
+      const rect = projectDialog.getBoundingClientRect();
+
+      const clickedOutside =
+         event.clientX < rect.left ||
+         event.clientX > rect.right ||
+         event.clientY < rect.top ||
+         event.clientY > rect.bottom;
+
+      if (clickedOutside) {
+         projectDialog.close();
+      }
+   });
+}
