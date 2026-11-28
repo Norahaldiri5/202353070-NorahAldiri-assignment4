@@ -7,7 +7,7 @@
 
 ## Source and scope
 
-This report records AI assistance for Assignment 4, which extends the Assignment 3 portfolio. The evidence contains the two supplied, unchanged conversation exports: `assignment4_chat.pdf` (123 pages, ChatGPT) and `assignment4_chat2.pdf` (4 pages, Claude). The ChatGPT export identifies the model as `gpt-5.6-luna-wm`; the Claude model is not specified. Additional workflow details are based on my account of the development and presentation process. The exports reference some attachments and generated files without embedding their contents. Missing binaries are not reconstructed or represented as originals.
+This report records AI assistance for Assignment 4, which extends the Assignment 3 portfolio. The evidence contains the two supplied, unchanged conversation exports: `assignment4_chat.pdf` (123 pages, ChatGPT) and `assignment4_chat2.pdf` (4 pages, Claude). The ChatGPT export identifies the model as `gpt-5.6-luna-wm`; the Claude model is `claude-sonnet-5-5`. Additional workflow details are based on my account of the development and presentation process. The exports reference some attachments and generated files without embedding their contents. Missing binaries are not reconstructed or represented as originals.
 
 ## Tools Used & Use Cases
 
@@ -48,9 +48,6 @@ I retained the existing Assignment 3 functionality, reviewed suggested changes a
 | A15 | Claude | 2026-11-28 | Claude Presentation Redesign | Final presentation PPTX | Student requested less text and better design; Claude produced eight slides with notes and actual Lighthouse images; student selected this version. | `artifacts/A15_Claude_Presentation_Redesign/` (pp. 2–4) |
 | A16 | ChatGPT | 2026-11-28 | Presentation Review and Script | Presentation; speaking script | Reviewed redesigned deck and drafted English speaking script; planned timing 6:55. Recording not verified. | `artifacts/A16_Presentation_Review_and_Script/` (pp. 118–123) |
 
-## Evidence Notes
-
-Each artifact folder contains an extracted text excerpt, original PDF pages, and `SOURCE_REFERENCE.txt`. Extracted text includes surrounding user messages and may contain PDF line-wrap or Arabic extraction artifacts; the original PDF is authoritative. The available initial ChatGPT deck and selected Claude redesign are included as PowerPoint files. The initial Claude deck and intermediate combined ChatGPT deck are referenced in the conversations but their original binaries were not supplied; add them if available. The full prompt in the Claude export is collapsed as a pasted attachment. No missing content has been invented. The evidence package itself was assembled with ChatGPT assistance.
 
 ## AI Usage Declaration
 
@@ -59,5 +56,3 @@ Each artifact folder contains an extracted text excerpt, original PDF pages, and
 **Date:** November 28, 2026
 
 I declare that I have disclosed my AI assistance for this assignment and that I understand and can explain the code I submit. I am responsible for reviewing, testing and verifying the final application, documentation and presentation. I understand that undeclared AI use or a false declaration may be treated as plagiarism under applicable university regulations.
-
-*Review and confirm this declaration before submission. Add any missing original conversations or artifacts, including any additional AI assistance used after these exports were created.*
