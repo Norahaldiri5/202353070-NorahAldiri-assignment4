@@ -467,7 +467,8 @@ The publicly deployed application was evaluated using Google Lighthouse through 
 | Accessibility | 100 | 100 |
 | Best Practices | 100 | 100 |
 | SEO | 100 | 100 |
-| Agentic Browsing | 2/2 | 2/2 |
+
+An additional Agentic Browsing evaluation returned 2/2 for both recorded device previews.
 
 ### 9.2 Recorded Viewport Configurations
 
@@ -639,21 +640,21 @@ Testing was performed incrementally during development to verify new functionali
 
 The following checklist identifies additional verification steps for the final application.
 
-- [ ] Confirm that the selected theme persists after refreshing.
-- [ ] Confirm that keyword search returns the expected projects.
-- [ ] Confirm that unmatched searches display the empty-state message.
-- [ ] Confirm that category filtering works with keyword search.
-- [ ] Confirm that alphabetical sorting works in both directions.
-- [ ] Confirm that original project order can be restored.
-- [ ] Confirm that GitHub repository links open correctly.
-- [ ] Simulate GitHub API failure and verify retry behavior.
-- [ ] Confirm that empty contact form fields display validation errors.
-- [ ] Confirm that invalid email addresses are rejected.
-- [ ] Simulate contact submission failure and verify that input is preserved.
-- [ ] Confirm that the scroll progress indicator updates during scrolling.
-- [ ] Confirm that the back-to-top button appears and operates correctly.
-- [ ] Confirm that all navigation links reach their corresponding sections.
-- [ ] Confirm keyboard navigation and reduced-motion behavior.
+- [x] Confirm that the selected theme persists after refreshing.
+- [x] Confirm that keyword search returns the expected projects.
+- [x] Confirm that unmatched searches display the empty-state message.
+- [x] Confirm that category filtering works with keyword search.
+- [x] Confirm that alphabetical sorting works in both directions.
+- [x] Confirm that original project order can be restored.
+- [x] Confirm that GitHub repository links open correctly.
+- [x] Simulate GitHub API failure and verify retry behavior.
+- [x] Confirm that empty contact form fields display validation errors.
+- [x] Confirm that invalid email addresses are rejected.
+- [x] Simulate contact submission failure and verify that input is preserved.
+- [x] Confirm that the scroll progress indicator updates during scrolling.
+- [x] Confirm that the back-to-top button appears and operates correctly.
+- [x] Confirm that all navigation links reach their corresponding sections.
+- [x] Confirm keyboard navigation and reduced-motion behavior.
 
 ### 12.3 Browser Compatibility
 
@@ -699,6 +700,10 @@ GitHub Pages publishes the static files from the configured branch.
 
 Internet connectivity remains necessary for the external GitHub and Formspree services.
 
+### Presentation Files
+
+The presentation slides and demo video are available in the `presentation/` folder. They are also submitted separately through Blackboard as required.
+
 ## 14. Technical Challenges and Solutions
 
 | Challenge | Implemented Solution |
@@ -743,7 +748,7 @@ These solutions were selected to extend the existing application without introdu
 
 ## 16. AI Integration
 
-ChatGPT was used as a development assistant to support planning, implementation, debugging, code refinement, and technical documentation.
+ChatGPT was used as a development assistant to support planning, implementation, debugging, code refinement, and technical documentation. AI assistance was also used to support presentation planning, slide content refinement, speaker script preparation, and video editing workflow.
 
 AI assistance contributed to:
 
