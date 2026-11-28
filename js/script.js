@@ -1,5 +1,6 @@
 const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
+
 /* =========================
    Save Theme Preference
 ========================= */
@@ -30,6 +31,7 @@ themeToggle.addEventListener("click", function () {
       );
    }
 });
+
 /* =========================
    Live Project Search
 ========================= */
@@ -66,6 +68,7 @@ function updateProjects() {
 projectSearch.addEventListener("input", updateProjects);
 projectFilter.addEventListener("change", updateProjects);
 projectSort.addEventListener("change", updateProjects);
+
 /* =========================
    External GitHub API (public repositories)
 ========================= */
@@ -114,6 +117,7 @@ async function loadGithubRepos() {
 }
 githubRetry.addEventListener("click", loadGithubRepos);
 loadGithubRepos();
+
 /* =========================
    Contact Form Validation and Submission
 ========================= */
@@ -184,6 +188,7 @@ contactForm.addEventListener("submit", async function (event) {
       submitButton.textContent = "Send Message";
    }
 });
+
 /* =========================
    Project Reveal Animation
 ========================= */
@@ -206,6 +211,7 @@ if ("IntersectionObserver" in window &&
       revealObserver.observe(card);
    });
 }
+
 /* =========================
    Interactive Project Details
 ========================= */
@@ -278,6 +284,7 @@ if (projectDialog && dialogClose) {
       }
    });
 }
+
 /* =========================
    Navigation Enhancements
 ========================= */
