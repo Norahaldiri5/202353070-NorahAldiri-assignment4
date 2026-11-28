@@ -1,65 +1,46 @@
 const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
-
 /* =========================
    Save Theme Preference
 ========================= */
-
 const savedTheme = localStorage.getItem("portfolio-theme");
-
 if (savedTheme === "light") {
    document.body.classList.add("light-mode");
    themeIcon.src = "assets/images/moon.png";
    themeToggle.setAttribute("aria-label", "Switch to dark mode");
 }
-
 themeToggle.addEventListener("click", function () {
-
    document.body.classList.toggle("light-mode");
-
    localStorage.setItem(
       "portfolio-theme",
       document.body.classList.contains("light-mode") ? "light" : "dark"
    );
-
-
    if (document.body.classList.contains("light-mode")) {
-
       themeIcon.src = "assets/images/moon.png";
-
       themeToggle.setAttribute(
          "aria-label",
          "Switch to dark mode"
       );
-
    }
    else {
-
       themeIcon.src = "assets/images/sun.png";
-
       themeToggle.setAttribute(
          "aria-label",
          "Switch to light mode"
       );
-
    }
-
 });
-
 /* =========================
    Live Project Search
 ========================= */
-
 const projectSearch = document.getElementById("project-search-input");
 const projectCards = document.querySelectorAll(".project-card");
 const noProjectsMessage = document.getElementById("no-projects-message");
-
 /* Search, category filter, and sort are combined in one update. */
 const projectFilter = document.getElementById("project-filter");
 const projectSort = document.getElementById("project-sort");
 const projectsContainer = document.querySelector(".projects-container");
 const originalProjectOrder = Array.from(projectCards);
-
 function updateProjects() {
    const term = projectSearch.value.trim().toLowerCase();
    const category = projectFilter.value;
@@ -85,14 +66,12 @@ function updateProjects() {
 projectSearch.addEventListener("input", updateProjects);
 projectFilter.addEventListener("change", updateProjects);
 projectSort.addEventListener("change", updateProjects);
-
 /* =========================
    External GitHub API (public repositories)
 ========================= */
 const githubRepos = document.getElementById("github-repos");
 const githubStatus = document.getElementById("github-status");
 const githubRetry = document.getElementById("github-retry");
-
 async function loadGithubRepos() {
    githubStatus.textContent = "Loading repositories...";
    githubRetry.hidden = true;
@@ -135,42 +114,33 @@ async function loadGithubRepos() {
 }
 githubRetry.addEventListener("click", loadGithubRepos);
 loadGithubRepos();
-
 /* =========================
    Contact Form Validation and Submission
 ========================= */
 const contactForm = document.getElementById("contact-form");
 const submitButton = contactForm.querySelector('button[type="submit"]');
-
 contactForm.addEventListener("submit", async function (event) {
    event.preventDefault();
-
    if (submitButton.disabled) return;
-
    const name = document.getElementById("name").value.trim();
    const email = document.getElementById("email").value.trim();
    const message = document.getElementById("message").value.trim();
-
    const nameError = document.getElementById("name-error");
    const emailError = document.getElementById("email-error");
    const messageError = document.getElementById("message-error");
    const formFeedback = document.getElementById("form-feedback");
-
    // Clear previous messages
    nameError.textContent = "";
    emailError.textContent = "";
    messageError.textContent = "";
    formFeedback.textContent = "";
    formFeedback.classList.remove("success", "error");
-
    let isValid = true;
-
    // Name validation
    if (name === "") {
       nameError.textContent = "Please enter your name.";
       isValid = false;
    }
-
    // Email validation
    if (email === "") {
       emailError.textContent = "Please enter your email.";
@@ -179,20 +149,16 @@ contactForm.addEventListener("submit", async function (event) {
       emailError.textContent = "Please enter a valid email address.";
       isValid = false;
    }
-
    // Message validation
    if (message === "") {
       messageError.textContent = "Please enter your message.";
       isValid = false;
    }
-
    if (!isValid) return;
-
    // Prevent duplicate submissions
    submitButton.disabled = true;
    submitButton.textContent = "Sending...";
    formFeedback.textContent = "Sending your message...";
-
    // Send message using Formspree
    try {
       const response = await fetch(contactForm.action, {
@@ -203,11 +169,9 @@ contactForm.addEventListener("submit", async function (event) {
          },
          body: JSON.stringify({ name, email, message })
       });
-
       if (!response.ok) {
          throw new Error("Message submission failed");
       }
-
       formFeedback.textContent = "Your message has been sent successfully!";
       formFeedback.classList.add("success");
       contactForm.reset();
@@ -220,14 +184,11 @@ contactForm.addEventListener("submit", async function (event) {
       submitButton.textContent = "Send Message";
    }
 });
-
 /* =========================
    Project Reveal Animation
 ========================= */
-
 if ("IntersectionObserver" in window &&
    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-
    const revealObserver = new IntersectionObserver(
       function (entries, observer) {
          entries.forEach(function (entry) {
@@ -240,17 +201,14 @@ if ("IntersectionObserver" in window &&
       },
       { threshold: 0.15 }
    );
-
    projectCards.forEach(function (card) {
       card.classList.add("reveal-pending");
       revealObserver.observe(card);
    });
 }
-
 /* =========================
    Interactive Project Details
 ========================= */
-
 const projectDetails = {
    routerrepair: {
       title: "RouterRepair: Network Detective",
@@ -266,7 +224,6 @@ const projectDetails = {
          "Beginner-friendly learning experience"
       ]
    },
-
    copilot: {
       title: "Academic Copilot",
       course: "SWE 216 — Software Requirements Engineering",
@@ -282,51 +239,40 @@ const projectDetails = {
       ]
    }
 };
-
 const projectDialog = document.getElementById("project-dialog");
 const dialogClose = document.getElementById("dialog-close");
 const detailsButtons = document.querySelectorAll(".project-details-button");
-
 if (projectDialog && dialogClose) {
    detailsButtons.forEach(function (button) {
       button.addEventListener("click", function () {
          const project = projectDetails[button.dataset.project];
-
          if (!project) {
             return;
          }
-
          document.getElementById("dialog-title").textContent = project.title;
          document.getElementById("dialog-course").textContent = project.course;
          document.getElementById("dialog-overview").textContent = project.overview;
          document.getElementById("dialog-objective").textContent = project.objective;
-
          const featuresList = document.getElementById("dialog-features");
          featuresList.replaceChildren();
-
          project.features.forEach(function (feature) {
             const item = document.createElement("li");
             item.textContent = feature;
             featuresList.appendChild(item);
          });
-
          projectDialog.showModal();
       });
    });
-
    dialogClose.addEventListener("click", function () {
       projectDialog.close();
    });
-
    projectDialog.addEventListener("click", function (event) {
       const rect = projectDialog.getBoundingClientRect();
-
       const clickedOutside =
          event.clientX < rect.left ||
          event.clientX > rect.right ||
          event.clientY < rect.top ||
          event.clientY > rect.bottom;
-
       if (clickedOutside) {
          projectDialog.close();
       }
@@ -337,45 +283,34 @@ if (projectDialog && dialogClose) {
 ========================= */
 const scrollProgress = document.getElementById("scroll-progress");
 const backToTop = document.getElementById("back-to-top");
-
 function updateScrollUI() {
    const scrollTop = window.scrollY;
    const scrollableHeight =
       document.documentElement.scrollHeight - window.innerHeight;
-
    const progress = scrollableHeight > 0
       ? Math.min(1, Math.max(0, scrollTop / scrollableHeight))
       : 0;
-
    scrollProgress.style.transform = `scaleX(${progress})`;
    backToTop.hidden = scrollTop <= 300;
 }
-
 let scrollUpdatePending = false;
-
 function scheduleScrollUpdate() {
    if (scrollUpdatePending) return;
-
    scrollUpdatePending = true;
-
    requestAnimationFrame(function () {
       updateScrollUI();
       scrollUpdatePending = false;
    });
 }
-
 window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
 window.addEventListener("resize", scheduleScrollUpdate);
-
 backToTop.addEventListener("click", function () {
    const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
    ).matches;
-
    window.scrollTo({
       top: 0,
       behavior: reducedMotion ? "auto" : "smooth"
    });
 });
-
 updateScrollUI();
