@@ -19,7 +19,7 @@ The portfolio is publicly deployed using GitHub Pages.
 - Responsive layout for desktop, tablet, and mobile screens.
 - Semantic HTML structure.
 - Sticky navigation bar with section links.
-- Light and dark themes with persistent preferences using localStorage.
+- Light and dark themes with persistent preferences using `localStorage`.
 - Scroll-triggered project reveal animations.
 - Scroll progress indicator.
 - Back-to-top button.
@@ -57,8 +57,8 @@ The portfolio is publicly deployed using GitHub Pages.
 
 - Lazy-loaded project images.
 - Asynchronous image decoding.
-- Efficient DOM updates using DocumentFragment.
-- Scroll updates managed through requestAnimationFrame.
+- Efficient DOM updates using `DocumentFragment`.
+- Scroll updates managed through `requestAnimationFrame`.
 - Passive scroll event listener.
 - Reusable CSS variables and components.
 - Organized and consistently formatted source code.
@@ -81,7 +81,7 @@ The portfolio is publicly deployed using GitHub Pages.
 | CSS3 | Styling, responsive layouts, themes, and animations. |
 | Vanilla JavaScript | Interactive features, validation, and API communication. |
 | GitHub REST API | Dynamic retrieval of public repositories. |
-| Formspree | Contact form submission and email delivery. |
+| Formspree | Contact form processing and submission notifications. |
 | Git and GitHub | Version control and source code management. |
 | GitHub Pages | Public website hosting. |
 | Chrome DevTools and Lighthouse | Testing and performance evaluation. |
@@ -103,10 +103,15 @@ The portfolio is publicly deployed using GitHub Pages.
 ├── docs/
 │   ├── technical-documentation.md
 │   └── ai-usage-report.md
+├── presentation/
+│   ├── slides.pdf
+│   └── demo-video.mp4
 ├── .gitignore
 ├── index.html
 └── README.md
 ```
+
+The presentation slides and demo video are available in the `presentation/` folder and are also submitted separately through Blackboard.
 
 ## Setup and Installation
 
@@ -119,67 +124,47 @@ The portfolio is publicly deployed using GitHub Pages.
 
 No package installation, database configuration, or custom backend server is required.
 
-### Step 1: Clone the Repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/Norahaldiri5/202353070-NorahAldiri-assignment4.git
-```
-
-### Step 2: Navigate to the Project Directory
-
-```bash
 cd 202353070-NorahAldiri-assignment4
 ```
 
-### Step 3: Run the Application
+### Run the Application
 
-Choose one of the following methods.
-
-**Option A — Open directly**
-
-Open `index.html` in a modern web browser.
-
-**Option B — VS Code Live Server**
-
-1. Open the project folder in Visual Studio Code.
-2. Install the Live Server extension if necessary.
-3. Open `index.html`.
-4. Click **Go Live**.
-
-**Option C — Python HTTP Server**
-
-Run the following command from the project directory:
+You can open `index.html` directly in a modern browser, use the VS Code Live Server extension, or run:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Open the following address in your browser:
+Then open:
 
+```text
 http://localhost:8000
+```
 
 ## Usage Instructions
 
 | Feature | How to Use |
 | --- | --- |
 | Navigation | Select a section from the navigation bar. |
-| Theme Switching | Click the sun or moon icon in the header. The selected theme is saved automatically. |
-| Skills | Browse the categorized programming languages, technologies, databases, and development tools. |
+| Theme Switching | Click the sun or moon icon. The selected theme is saved automatically. |
+| Skills | Browse the categorized skills and technologies. |
 | Project Search | Enter a project name or keyword in the search field. |
 | Project Filtering | Select a category from the filter dropdown. |
 | Project Sorting | Choose the original order, A–Z, or Z–A. |
-| Project Details | Click View Details to open additional information about a project. Close the dialog using the close button, Escape key, or by clicking outside it. |
-| GitHub Repositories | Browse dynamically loaded repositories and click a repository name to open it on GitHub. |
-| API Retry | Click Try again if the GitHub repositories fail to load. |
+| Project Details | Click View Details to open additional project information. |
+| GitHub Repositories | Browse dynamically loaded repositories and open them on GitHub. |
+| API Retry | Click Try Again if the repositories fail to load. |
 | Contact Form | Enter a valid name, email address, and message, then click Send Message. |
 | Scroll Progress | Follow the progress indicator at the top of the page. |
-| Back to Top | Click the upward arrow button to return to the top of the page. |
+| Back to Top | Click the upward arrow button to return to the top. |
 
 ## Performance and Accessibility
 
 The deployed application was evaluated using Google Lighthouse through Chrome DevTools.
-
-### Lighthouse Results
 
 | Category | iPhone 16 Preview | Nest Hub Max Preview |
 | --- | ---: | ---: |
@@ -188,64 +173,39 @@ The deployed application was evaluated using Google Lighthouse through Chrome De
 | Best Practices | 100 | 100 |
 | SEO | 100 | 100 |
 
-The results were recorded on November 28, 2026, using the publicly deployed version of the portfolio.
+The results were recorded on November 28, 2026, using the publicly deployed version. Results may vary depending on network conditions, browser settings, and device configuration.
 
-These scores reflect the automated audits performed during the recorded test sessions. Results may vary depending on network conditions, browser settings, and device configuration.
-
-### Responsive Design
-
-The application uses CSS Flexbox, Grid, and media queries to adapt its layout to different screen sizes.
-
-Responsive previews were evaluated using Chrome DevTools, including:
+Responsive previews were evaluated using Chrome DevTools:
 
 - iPhone 16: 393 × 852 pixels.
 - Nest Hub Max: 1280 × 800 pixels.
 
-### Accessibility Features
-
-- Semantic HTML elements.
-- Descriptive alternative text for project images.
-- Associated form labels.
-- Accessible names for interactive controls.
-- ARIA live regions for dynamic feedback.
-- Keyboard-accessible project dialogs.
-- Visible focus indicators.
-- Reduced-motion support.
+Accessibility features include semantic HTML, descriptive image alternative text, associated form labels, ARIA live regions, keyboard-accessible dialogs, visible focus indicators, and reduced-motion support.
 
 ## External Services and Limitations
 
-The application uses two external services:
+- **GitHub REST API:** Retrieves public repository information without authentication and is subject to API availability and rate limits.
+- **Formspree:** Processes contact form submissions and sends submission notifications. Delivery depends on internet connectivity and service availability.
 
-- **GitHub REST API:** Retrieves public repository information without requiring authentication. Requests are subject to GitHub API availability and rate limits.
-- **Formspree:** Processes contact form submissions and delivers messages to the configured email address. Submission depends on internet connectivity and service availability.
-
-The portfolio is a static front-end application. It does not require a custom backend, database, or authentication system.
+The portfolio is a static front-end application and does not require a custom backend, database, or authentication system.
 
 ## Documentation
 
-Additional project documentation is available in the following files:
-
-- [Technical Documentation](docs/technical-documentation.md) — Application architecture, implementation details, design decisions, and testing.
-- [AI Usage Report](docs/ai-usage-report.md) — AI assistance, code contributions, modifications, and responsible use declaration.
+- [Technical Documentation](docs/technical-documentation.md) — Architecture, implementation details, design decisions, and testing.
+- [AI Usage Report](docs/ai-usage-report.md) — AI assistance, modifications, verification, and responsible-use declaration.
 
 ## AI Usage
 
-ChatGPT was used as a development assistant throughout the project to support feature planning, code generation, code review, debugging, accessibility improvements, and documentation.
+ChatGPT was used as a development assistant for feature planning, code generation, code review, debugging, accessibility improvements, performance refinement, presentation support, and documentation.
 
-AI-generated suggestions were reviewed, adapted to the existing application, and tested before integration.
-
-AI-assisted commits include an `Assisted-by` attribution identifying the AI tool and model used.
-
-Detailed AI usage information is provided in the AI Usage Report. Supporting conversation records and artifact evidence are submitted separately through Blackboard.
+AI-generated suggestions were reviewed, adapted to the existing application, and tested before integration. Detailed AI usage information is provided in the AI Usage Report, while supporting conversation records and intermediate artifacts are submitted separately through Blackboard.
 
 ## Future Improvements
 
-Potential future enhancements include:
-
-- Adding more academic and personal projects.
-- Expanding project details into comprehensive case studies.
-- Introducing additional professional and technical achievements.
-- Expanding automated and cross-browser testing.
+- Add more academic and personal projects.
+- Expand project details into comprehensive case studies.
+- Add additional professional achievements and certifications.
+- Expand automated and cross-browser testing.
 
 ## Author
 
